@@ -163,6 +163,21 @@
     if (box.height > room) canvas.style.height = room + 'px';
   }
 
+  /* The graph stays in the window while the settings scroll (see `.stick` in the stylesheet). So the graph, with
+   * its key and the lines of numbers under it, must fit in the window: the graph gives up the height. */
+  function fitWindow(canvas, floor) {
+    if (document.body.classList.contains('embed') || !window.matchMedia('(min-width: 761px)').matches) return;
+    var stick = canvas.parentNode;
+    if (!stick || !stick.classList.contains('stick')) return;
+    var rem = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
+    var height = canvas.getBoundingClientRect().height;
+    var others = stick.getBoundingClientRect().height - height;
+    var room = Math.floor(Math.max(floor * rem, window.innerHeight - others - 8));
+    if (height > room) canvas.style.height = room + 'px';
+  }
+
+  function fit(canvas, floor) { canvas.style.height = ''; fitWindow(canvas, floor); }
+
   function prepare(canvas) {
     var box = canvas.getBoundingClientRect(), ratio = window.devicePixelRatio || 1;
     var w = Math.max(50, box.width), h = Math.max(50, box.height);
@@ -282,6 +297,7 @@
   function measuredT() { return { values: data.record.warming, first: data.record.first }; }
 
   function drawPast() {
+    fit($('past-graph'), 20);
     var c = prepare($('past-graph')), b = boxes(c, 2), run = chosen(), r = data.record;
     var from = 1850, to = r.last;
     var top = panel(c.ctx, b[0], from, to, [
@@ -360,6 +376,7 @@
   // ---- 2. The future ----
 
   function drawFuture() {
+    fit($('future-graph'), 20);
     var c = prepare($('future-graph')), b = boxes(c, 2), runs = every(), r = data.record;
     var from = 1850, to = state.until;
     function lines(key) {
@@ -426,6 +443,7 @@
   }
 
   function drawCarbon() {
+    fit($('carbon-graph'), 20);
     var c = prepare($('carbon-graph')), b = boxes(c, 2), run = chosen(), without = withoutRemoval();
     var from = 1850, to = state.until, first = run.year[0];
     var lines = [
@@ -510,6 +528,7 @@
 
   function drawLand() {
     fitHeight($('land-graph'), 17);
+    fitWindow($('land-graph'), 17);
     var c = prepare($('land-graph')), b = boxes(c, 1), s = shares(), first = chosen().year[0];
     var from = 1850, to = state.until, half = to > 2500 ? 10 : 5;
     var lines = ['landUse', 'warming', 'nitrogen', 'co2'].map(function (k) {

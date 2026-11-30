@@ -130,6 +130,7 @@
 </form>
 </div>
 <figure>
+<div class="stick">
 <ul class="key">
 <li><span class="line model"></span>This model</li>
 <li><span class="line measured"></span>Measured</li>
@@ -137,6 +138,7 @@
 <canvas id="past-graph" tabindex="0" role="img" aria-label="Two graphs, one above the other, of the years 1850 to 2024. The upper one is carbon dioxide in the air, in parts per million. The lower one is warming, in °C since the late 1800s. Each shows the model as a heavy line and the measurements as a thin gray line. The lines of text below give the numbers. With the graph selected, the left and right arrow keys move through the years one at a time, or ten at a time with Shift."></canvas>
 <p id="past-readout" class="readout" aria-live="polite">Move over the graph, or select it and use the arrow keys, to read values.</p>
 <figcaption id="past-summary" class="summary" aria-live="polite"></figcaption>
+</div>
 <table class="budget" id="past-budget">
 <caption>Where the carbon from fossil fuel went, 1850 to 2024</caption>
 <thead><tr><th>Billions of tonnes of carbon</th><th>This model</th><th>Carbon budget</th></tr></thead>
@@ -162,10 +164,12 @@
 </div>
 <div class="slot"></div>
 <figure>
+<div class="stick">
 <ul class="key" id="future-key"></ul>
 <canvas id="future-graph" tabindex="0" role="img" aria-label="Two graphs, one above the other, from 1850 to the year chosen. The upper one is carbon dioxide in the air, in parts per million. The lower one is warming, in °C since the late 1800s. Each has a line for each of six scenarios, the chosen one heavier, and the measurements to 2024 in gray. The lines of text below give the numbers. With the graph selected, the left and right arrow keys move through the years one at a time, or ten at a time with Shift."></canvas>
 <p id="future-readout" class="readout" aria-live="polite">Move over the graph, or select it and use the arrow keys, to read values.</p>
 <figcaption id="future-summary" class="summary" aria-live="polite"></figcaption>
+</div>
 </figure>
 </div>
 <p class="note"><strong>Warming stops when emissions stop, but it doesn't go away.</strong> Carbon dioxide falls slowly once the burning ends, as the ocean takes more up. The warming hardly falls at all, because the ocean that was holding it back is warming too.</p>
@@ -180,6 +184,7 @@
 </div>
 <div class="slot"></div>
 <figure>
+<div class="stick">
 <ul class="key">
 <li><span class="line burned"></span>Burned so far</li>
 <li><span class="line air"></span>Still in the air</li>
@@ -190,6 +195,7 @@
 <canvas id="carbon-graph" tabindex="0" role="img" aria-label="Two graphs, one above the other, from 1850 to the year chosen, for the chosen scenario. The upper one shows carbon added since 1750, in billions of tonnes: all the fossil carbon burned so far, and how much of it is in the air, the ocean and the land. The lower one shows carbon taken up each year by the ocean and by the land, in billions of tonnes a year. The lines of text below give the numbers. With the graph selected, the left and right arrow keys move through the years one at a time, or ten at a time with Shift."></canvas>
 <p id="carbon-readout" class="readout" aria-live="polite">Move over the graph, or select it and use the arrow keys, to read values.</p>
 <figcaption id="carbon-summary" class="summary" aria-live="polite"></figcaption>
+</div>
 </figure>
 </div>
 <p class="note"><strong>Much of it stays in the air</strong> while emissions are rising: more than half of the fossil carbon burned so far, because clearing forests has added carbon too. The ocean takes up most of the rest. When emissions fall, the share in the air falls, but slowly: the ocean takes centuries to mix the carbon down, and some of it stays in the air for thousands of years.</p>
@@ -206,6 +212,7 @@
 </div>
 <div class="slot"></div>
 <figure>
+<div class="stick">
 <ul class="key">
 <li><span class="line net"></span>The land, all together</li>
 <li><span class="line co2"></span>More CO₂</li>
@@ -216,6 +223,7 @@
 <canvas id="land-graph" tabindex="0" role="img" aria-label="A graph from 1850 to the year chosen, for the chosen scenario, of the carbon the land takes up each year, in billions of tonnes a year. A heavy line is the land all together. Four thinner lines show how much of it comes from more CO₂, from nitrogen from burning, from warming and from clearing and logging. The lines of text below give the numbers. With the graph selected, the left and right arrow keys move through the years one at a time, or ten at a time with Shift."></canvas>
 <p id="land-readout" class="readout" aria-live="polite">Move over the graph, or select it and use the arrow keys, to read values.</p>
 <figcaption id="land-summary" class="summary" aria-live="polite"></figcaption>
+</div>
 </figure>
 </div>
 <p class="note"><strong>The parts needn't add up to the whole.</strong> Each is worked out by running the land again with that one cause held as it was in 1750. The causes work on each other: the extra growth from CO₂ needs nitrogen, for one.</p>

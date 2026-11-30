@@ -83,6 +83,12 @@ a:focus-visible, summary:focus-visible, pre:focus-visible, .scroll:focus-visible
 .controls p:last-child { margin-bottom: 0; }
 
 figure { margin: 0; min-width: 0; }
+/* Beside the settings, the graph stays in the window while the page scrolls, so a setting far down the list can be
+   moved with the graph in view. The figure is as tall as the settings; the graph slides down inside it. */
+@media (min-width: 761px) {
+  body:not(.embed) .layout.first figure, body:not(.embed) .layout.later figure { align-self: stretch; }
+  body:not(.embed) .stick { position: sticky; top: 0; z-index: 1; background: #fbfaf7; padding: 0.4rem 0 0.5rem; margin-top: -0.4rem; }
+}
 canvas { display: block; width: 100%; background: #ffffff; border: 1px solid #d9d4c7; border-radius: 0.5rem; }
 #past-graph, #future-graph, #carbon-graph { height: 34rem; }
 #land-graph { height: 28rem; }
