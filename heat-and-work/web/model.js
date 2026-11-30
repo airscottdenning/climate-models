@@ -46,16 +46,22 @@
     ['bandar-abbas', 'Bandar Abbas', 'Iran', 'July', 37.3, 58],
     ['bangkok', 'Bangkok', 'Thailand', 'April', 35.1, 55],
     ['darwin', 'Darwin', 'Australia', 'November', 33.4, 56],
+    ['delhi', 'Delhi', 'India', 'June', 39.3, 35],
     ['dhaka', 'Dhaka', 'Bangladesh', 'June', 32.6, 67],
+    ['durban', 'Durban', 'South Africa', 'February', 28.7, 66],
+    ['gambela', 'Gambela', 'Ethiopia', 'March', 39.6, 25],
     ['houston', 'Houston', 'Texas', 'July', 34.6, 53],
     ['jacobabad', 'Jacobabad', 'Pakistan', 'June', 44.4, 29],
+    ['jakarta', 'Jakarta', 'Indonesia', 'October', 33.4, 54],
     ['london', 'London', 'England', 'July', 24.0, 47],
     ['manaus', 'Manaus', 'Brazil', 'September', 33.7, 55],
+    ['mombasa', 'Mombasa', 'Kenya', 'March', 32.7, 59],
     ['new-haven', 'New Haven', 'Connecticut', 'July', 29.5, 49],
     ['niamey', 'Niamey', 'Niger', 'May', 40.7, 27],
     ['phoenix', 'Phoenix', 'Arizona', 'August', 41.4, 21],
     ['seville', 'Seville', 'Spain', 'August', 35.8, 31],
-    ['shanghai', 'Shanghai', 'China', 'July', 32.3, 62]
+    ['shanghai', 'Shanghai', 'China', 'July', 32.3, 62],
+    ['tokyo', 'Tokyo', 'Japan', 'August', 31.3, 59]
   ];
   // PLACES END
 

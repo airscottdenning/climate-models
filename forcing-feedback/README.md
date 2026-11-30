@@ -52,6 +52,7 @@ The first four are numbered, because each builds on the one before.
 | Heat passing down to the deep ocean | 0 to 1.5 W/m² per °C | 0.7 |
 
 - **Each view adds a set of controls.** The first view has the forcing sliders, the second has the gains, and the third and fourth have all of them. On a phone a set is folded away until the reader opens it.
+- **The first view sets the stage (since 28 November 2026).** Scott found that the opening page didn't make clear what a beginner was being shown or what to do. Three things changed. The words under the title say what the page is. A short guide beside the graph names the four tabs as four steps of one story and says to read the graph first. And the forcing sliders start folded away on that view, because the page's own advice is to leave them at 100% until the third view. "A forcing is a push" moved above the graph. The guide is beside the graph and not above the tabs so that the graph stays on a laptop's first screen and the other views lose no height.
 - **The forcing sliders reach past the IPCC's ranges, on purpose.** Each slider's hint gives the forcing it makes in 2019 beside the IPCC's very likely range for that year. The slider for clouds reaches past the IPCC's range too, and its hint gives that range. A student can see when a setting has left the evidence behind.
 - **The gains can add up to 1 or more.** Then there's no stable climate. The page says so in words and draws nothing. The About tab explains why.
 

@@ -35,6 +35,7 @@
   var plots = {};         // where each graph's left and right edges were last drawn, and what they stand for
   var show = {};          // one function for each control: put the state's number in it
   var chosen = {};        // the sets of controls the reader has opened or closed
+  var openedOnFirst = false;   // whether the reader has opened the first view's sliders, which start folded away
 
   var $ = function (id) { return document.getElementById(id); };
   function clamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
@@ -125,9 +126,11 @@
     $('tie').checked = !!state.tie;
   }
 
-  /* Move the controls into a view, and show the sets that view uses. A view with one set shows it open. A
-   * view with all three opens them on a wide screen. On a phone it opens only the newest, and the others'
-   * headings give their settings. Either way, a set the reader has opened or closed stays that way. */
+  /* Move the controls into a view, and show the sets that view uses. The first view shows its set folded away,
+   * because a new reader should read the graph before moving anything: its sliders matter on the third view.
+   * The second view shows its set open. A view with all three opens them on a wide screen. On a phone it opens
+   * only the newest, and the others' headings give their settings. A set the reader has opened or closed
+   * stays that way. */
   function arrange(view) {
     var shown = SHOWN[view];
     if (!shown) return;
@@ -135,7 +138,8 @@
     GROUPS.forEach(function (name) {
       var group = $('group-' + name);
       group.hidden = shown.indexOf(name) < 0;
-      if (shown.length === 1) group.open = true;
+      if (view === 'forcing') group.open = openedOnFirst;
+      else if (shown.length === 1) group.open = true;
       else group.open = name in chosen ? chosen[name] : (!narrowScreen() || name === 'ocean');
     });
   }
@@ -866,7 +870,8 @@
     GROUPS.forEach(function (name) {
       var group = $('group-' + name);
       group.querySelector('summary').addEventListener('click', function () {
-        if (SHOWN[state.view] && SHOWN[state.view].length > 1) chosen[name] = !group.open;
+        if (state.view === 'forcing') openedOnFirst = !group.open;
+        else if (SHOWN[state.view] && SHOWN[state.view].length > 1) chosen[name] = !group.open;
       });
     });
     $('tie').addEventListener('change', function () {

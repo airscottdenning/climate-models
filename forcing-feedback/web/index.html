@@ -11,7 +11,7 @@
 <main>
 <p class="crumb standalone-only"><a href="/">Climate Change: Simple, Serious, Solvable</a> › <a href="/models/">Models and Data</a></p>
 <h1>The Push and the Response: Forcing, Feedback and Warming</h1>
-<p class="intro standalone-only">Something pushes the Earth's heat in and heat out apart. Feedbacks make the world's response to that push bigger, and the ocean makes it slow. Set the strength of each, and see how much the world has warmed and how much more it could.</p>
+<p class="intro standalone-only">This page is a small model of the Earth's temperature from 1850 to 2100. Something pushes the Earth's heat in and heat out apart. Feedbacks make the world's response to that push bigger, and the ocean makes it slow.</p>
 <p class="embed-only"><a id="open-link" href="./" target="_blank" rel="noopener">Open in a new window</a></p>
 
 <div class="tabs" role="tablist" aria-label="Views">
@@ -26,10 +26,21 @@
 
 <section id="panel-forcing" role="tabpanel" aria-labelledby="tab-forcing" tabindex="0">
 <h2>The push: climate forcing since 1850</h2>
+<p class="note"><strong>A forcing is a push.</strong> Something changes the heat coming in to the Earth or the heat going out, by so many watts per square meter (W/m²). That number is the climate forcing. It's the push itself, before the temperature responds. These are counted from 1750, as the IPCC counts them.</p>
 <div class="layout">
 <div class="slot">
+<div class="guide">
+<p><strong>Four tabs, one story.</strong> Take them in order:</p>
+<ol>
+<li><strong>Forcing:</strong> what has pushed on the climate, and how hard.</li>
+<li><strong>Feedback:</strong> how much the Earth multiplies a push.</li>
+<li><strong>Response:</strong> the two together, beside the temperatures people have measured.</li>
+<li><strong>The future:</strong> the same model, run on to 2100.</li>
+</ol>
+<p>Start by reading the graph. The settings below can wait until the third tab.</p>
+</div>
 <form class="controls" id="controls" aria-label="The model's settings">
-<details class="group" id="group-forcing" open>
+<details class="group" id="group-forcing">
 <summary><span class="group-name">How hard each one pushes</span> <span class="group-now" id="forcing-now"></span></summary>
 <div class="control">
 <label for="co2">Carbon dioxide, CO₂ (% of the IPCC's best estimate)</label>
@@ -93,9 +104,8 @@
 <figcaption id="forcing-summary" class="summary" aria-live="polite"></figcaption>
 </figure>
 </div>
-<p class="note"><strong>A forcing is a push.</strong> Something changes the heat coming in to the Earth or the heat going out, by so many watts per square meter (W/m²). That number is the climate forcing. It's the push itself, before the temperature responds. These are counted from 1750, as the IPCC counts them.</p>
 <p class="note"><strong>Greenhouse gases push toward warming. Reflective smog pushes back.</strong> Smog is the haze of tiny particles that comes mostly from burning coal and oil. Scientists call the particles aerosols. They reflect Sunlight and brighten clouds, and how hard they push is much less certain than it is for CO₂. The sharp dips in the graph are big volcanic eruptions, which fill the upper air with reflective haze for a year or two.</p>
-<p class="note"><strong>The sliders don't change the world.</strong> They change how hard the model takes each push to be, as a percentage of the IPCC's best estimate for every year. Leave them at 100% for now. They matter most on the third tab.</p>
+<p class="note"><strong>The settings don't change the world.</strong> Open "How hard each one pushes" and you'll find three sliders. They change how hard the model takes each push to be, as a percentage of the IPCC's best estimate for every year. Leave them at 100% for now. They matter most on the third tab.</p>
 <p class="next"><button type="button" data-view="feedback">Next: 2. Feedback</button></p>
 </section>
 
@@ -194,7 +204,7 @@
 <h3 id="about-use">How to use this page</h3>
 <p>The page has four views, and they're numbered because each builds on the one before.</p>
 <ul>
-<li><strong>"1. Forcing"</strong> shows the push for each year from 1850 to 2019. Three sliders set how hard the model takes CO₂, methane and reflective smog to push, as a percentage of the IPCC's best estimate. At 100% a slider changes nothing. Under each slider is the forcing it gives in 2019 and the IPCC's range for that year.</li>
+<li><strong>"1. Forcing"</strong> shows the push for each year from 1850 to 2019. Three sliders set how hard the model takes CO₂, methane and reflective smog to push, as a percentage of the IPCC's best estimate. On this view they start folded away, because the graph comes first. Open their box to see them. At 100% a slider changes nothing. Under each slider is the forcing it gives in 2019 and the IPCC's range for that year.</li>
 <li><strong>"2. Feedback"</strong> has a slider for the gain of each of four feedbacks: ice and snow, clouds, water vapor and vertical mixing. Its upper drawing lays the four gains end to end, so you can see what they add up to. Its lower drawing is the curve that turns the total gain into warming, with a dot at your setting. The box "Keep these two adding up to 0.40" ties water vapor to vertical mixing, and the page opens with it ticked.</li>
 <li><strong>"3. Response"</strong> runs the model from 1850 to 2019 and draws its surface temperature beside the measurements. A new slider sets how fast heat passes down to the deep ocean. The sliders from the first two views are here too, folded away on a phone until you open them. The lower graph is the model's energy imbalance.</li>
 <li><strong>"4. The future"</strong> runs the model on to 2100 for five of the IPCC's scenarios, with all the same sliders.</li>
