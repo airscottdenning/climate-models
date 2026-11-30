@@ -55,6 +55,7 @@
 <option value="ssp534-over">SSP5-3.4-overshoot: high, then cut fast</option>
 <option value="ssp585">SSP5-8.5: very high</option>
 </select>
+<p class="check" id="all-row"><input type="checkbox" id="all"> <label for="all">Show all scenarios</label></p>
 </div>
 <div class="control">
 <label for="until">Show the years up to</label>
@@ -157,16 +158,16 @@
 </section>
 
 <section id="panel-future" role="tabpanel" aria-labelledby="tab-future" tabindex="0" hidden>
-<h2>The future: six scenarios, with the settings you chose</h2>
+<h2>The future: your settings, carried on in the scenario you choose</h2>
 <div class="layout later">
 <div class="task">
-<p class="note"><strong>The scenarios are the IPCC's.</strong> Each sets the world's fossil emissions year by year to 2100, and how they end after that, by 2250 at the latest. Pick the years up to 3000 to see what happens after the burning stops. The thick line is the scenario you chose.</p>
+<p class="note"><strong>The scenarios are the IPCC's.</strong> Each sets the world's fossil emissions year by year to 2100, and how they end after that, by 2250 at the latest. Pick the years up to 3000 to see what happens after the burning stops. The graph shows the one scenario you chose, so a change in the settings is easy to see. Once you change a setting, a dashed line shows the same scenario with the settings the page opens with. Tick "Show all scenarios" to put the other five beside it instead.</p>
 </div>
 <div class="slot"></div>
 <figure>
 <div class="stick">
 <ul class="key" id="future-key"></ul>
-<canvas id="future-graph" tabindex="0" role="img" aria-label="Two graphs, one above the other, from 1850 to the year chosen. The upper one is carbon dioxide in the air, in parts per million. The lower one is warming, in °C since the late 1800s. Each has a line for each of six scenarios, the chosen one heavier, and the measurements to 2024 in gray. The lines of text below give the numbers. With the graph selected, the left and right arrow keys move through the years one at a time, or ten at a time with Shift."></canvas>
+<canvas id="future-graph" tabindex="0" role="img" aria-label="Two graphs, one above the other, from 1850 to the year chosen. The upper one is carbon dioxide in the air, in parts per million. The lower one is warming, in °C since the late 1800s. Each has a line for the chosen scenario and the measurements to 2024 in gray. When a setting has been changed, a dashed line shows the same scenario with the opening settings. With "Show all scenarios" ticked, the other five scenarios have thinner lines instead. The lines of text below give the numbers. With the graph selected, the left and right arrow keys move through the years one at a time, or ten at a time with Shift."></canvas>
 <p id="future-readout" class="readout" aria-live="polite">Move over the graph, or select it and use the arrow keys, to read values.</p>
 <figcaption id="future-summary" class="summary" aria-live="polite"></figcaption>
 </div>
@@ -248,7 +249,7 @@
 
 <h3 id="about-use">How to use this page</h3>
 <p><strong>"1. The past"</strong> runs the model from 1750 to 2024 and draws its carbon dioxide and warming beside the measurements. The table under it says where the carbon burned since 1850 went. The settings are in groups. On this tab only the land's group starts open. The others show their settings in their headings and open when you select them. <strong>The climate:</strong> how much the world warms for doubled carbon dioxide, and how much smog cools it. <strong>The ocean:</strong> how fast the warm surface mixes with the water below. <strong>The land:</strong> how much faster plants grow with more carbon dioxide, how much wood a forest can hold, how short of nitrogen plants are, how fast dead matter rots when it's warmer, how warming changes growth, and how much clearing and logging there was. <strong>The record:</strong> whether the world burned less than it reported.</p>
-<p><strong>"2. The future"</strong> carries on to 2100, 2300 or 3000 in six scenarios. <strong>"3. Where the carbon goes"</strong> follows the chosen scenario's carbon into the air, the ocean and the land. In the three scenarios that take carbon back out of the air (SSP1-1.9, SSP1-2.6 and SSP5-3.4-overshoot), a thin dashed line shows the air as it would be without the removal, and the lines under the graph say how much of what was taken out stays out. <strong>"4. The land sink"</strong> splits the land's uptake into its causes. The group called <strong>The future</strong> picks the scenario and the last year shown. On these three tabs it is the only group that starts open.</p>
+<p><strong>"2. The future"</strong> carries on to 2100, 2300 or 3000 in the scenario you choose, or in all six at once if you tick "Show all scenarios". With one scenario showing, a dashed line gives the same scenario with the opening settings, so you can see what your settings changed. <strong>"3. Where the carbon goes"</strong> follows the chosen scenario's carbon into the air, the ocean and the land. In the three scenarios that take carbon back out of the air (SSP1-1.9, SSP1-2.6 and SSP5-3.4-overshoot), a thin dashed line shows the air as it would be without the removal, and the lines under the graph say how much of what was taken out stays out. <strong>"4. The land sink"</strong> splits the land's uptake into its causes. The group called <strong>The future</strong> picks the scenario and the last year shown. On these three tabs it is the only group that starts open.</p>
 <p>Move over a graph, or select it and use the arrow keys, to read the numbers for one year. The line of text under it gives them. <span class="standalone-only">The address in your browser keeps your view and settings, so you can share them or come back to them.</span></p>
 <p class="standalone-only">The model goes with Chapter 9, "The One-Way Thermostat", of <em>Climate Change: Simple, Serious, Solvable</em>.</p>
 

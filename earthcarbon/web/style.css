@@ -113,6 +113,7 @@ canvas { cursor: crosshair; touch-action: pan-y; }
 .key .line { display: inline-block; flex: none; width: 1.7rem; height: 0; border-top: 3px solid #152e3d; }
 .key .line.model { border-top-color: #152e3d; }
 .key .line.measured { border-top: 2px solid #87959e; }
+.key .line.opening { border-top: 2px dashed #152e3d; }
 .key .line.burned { border-top: 2px dashed #152e3d; }
 .key .line.air { border-top-color: #d55e00; }
 .key .line.air.without { border-top: 2px dashed #d55e00; }

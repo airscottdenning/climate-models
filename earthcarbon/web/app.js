@@ -14,7 +14,7 @@
     nitrogen: 2, q10: 1, width: 0, landUse: 2, overstated: 0 };
   // What the page shows when the address says nothing: the model's best
   // estimates (model.js), SSP2-4.5 and the years up to 2300.
-  var DEFAULTS = { view: 'past', scenario: 'ssp245', until: 2300, smog: 0 };
+  var DEFAULTS = { view: 'past', scenario: 'ssp245', until: 2300, smog: 0, all: 0 };
   SLIDERS.forEach(function (key) { DEFAULTS[key] = M.DEFAULTS[key]; });
   var GROUPS = ['scenario', 'climate', 'ocean', 'land', 'record'];
   var LAND_SLIDERS = ['co2Boost', 'room', 'nitrogen', 'q10', 'width', 'landUse'];
@@ -24,6 +24,7 @@
   var KEY_CLASS = { ssp119: 's119', ssp126: 's126', ssp245: 's245', ssp370: 's370',
     'ssp534-over': 's534', ssp585: 's585' };
   var INK = '#152e3d', SPINE = '#87959e', TICK = '#394b57', GRID = '#e7edf0';
+  var OPENING = '#152e3d';
   var MEASURED = '#87959e', AIR = '#d55e00', OCEAN = '#0072b2', LAND = '#009e73';
   var CAUSE = { co2: '#009e73', nitrogen: '#882255', warming: '#d55e00',
     landUse: '#8a6d3b' };
@@ -69,6 +70,20 @@
       return M.run(data, state.scenario, settings(), state.until);
     });
   }
+  /* The chosen scenario with the settings the page opens with, for the second view: the line to compare with.
+   * Null when no setting has been changed, and when all the scenarios are showing. */
+  function opening() {
+    if (state.all) return null;
+    var s = { aerosolFollowsFossil: !!DEFAULTS.smog }, same = !state.smog === !DEFAULTS.smog;
+    SLIDERS.forEach(function (key) {
+      s[key] = DEFAULTS[key];
+      if (Math.abs(state[key] - DEFAULTS[key]) > 1e-9) same = false;
+    });
+    if (same) return null;
+    return cached('opening', state.scenario + state.until, function () {
+      return M.run(data, state.scenario, s, state.until);
+    });
+  }
   /* The chosen scenario with no carbon taken back out of the air, or null if
    * it never takes any out. Drawn dashed on the third view, to compare. */
   function withoutRemoval() {
@@ -83,8 +98,9 @@
     var t = 0;
     return run.fossil.map(function (f, i) { t += without.fossil[i] - f; return t; });
   }
-  /* Every scenario, for the second view. */
+  /* Every scenario, for the second view when "Show all scenarios" is ticked. Otherwise only the chosen one. */
   function every() {
+    if (!state.all) { var one = {}; one[state.scenario] = chosen(); return one; }
     var key = settingsKey() + state.until;
     return cached('every', key, function () {
       var out = {};
@@ -129,6 +145,7 @@
     $('scenario').value = state.scenario;
     $('until').value = String(state.until);
     $('smog').checked = !!state.smog;
+    $('all').checked = !!state.all;
   }
 
   /* Move the controls into a view. The future's group shows on the views
@@ -141,6 +158,7 @@
     if (GRAPHS.indexOf(view) < 0) return;
     $('panel-' + view).querySelector('.slot').appendChild($('controls'));
     $('group-scenario').hidden = view === 'past';
+    $('all-row').hidden = view !== 'future';
     GROUPS.forEach(function (name) {
       var group = $('group-' + name);
       if (view === 'past') group.open = name in openedFirst ? openedFirst[name] : name === 'land';
@@ -377,15 +395,16 @@
 
   function drawFuture() {
     fit($('future-graph'), 20);
-    var c = prepare($('future-graph')), b = boxes(c, 2), runs = every(), r = data.record;
+    var c = prepare($('future-graph')), b = boxes(c, 2), runs = every(), r = data.record, start = opening();
     var from = 1850, to = state.until;
     function lines(key) {
-      var out = SCENARIOS.filter(function (n) { return n !== state.scenario; })
+      var out = SCENARIOS.filter(function (n) { return state.all && n !== state.scenario; })
         .map(function (n) {
           return { values: runs[n][key], first: runs[n].year[0], color: COLOR[n], width: 1.4 };
         });
       out.push({ values: key === 'co2' ? r.co2 : r.warming, first: r.first,
         color: MEASURED, width: 2 });
+      if (start) out.push({ values: start[key], first: start.year[0], color: OPENING, width: 1.8, dash: [5, 4] });
       out.push({ values: runs[state.scenario][key], first: runs[state.scenario].year[0],
         color: COLOR[state.scenario], width: 3.2 });
       return out;
@@ -399,11 +418,18 @@
   }
 
   function futureKey() {
-    var html = SCENARIOS.map(function (n) {
+    var html = SCENARIOS.filter(function (n) { return state.all || n === state.scenario; }).map(function (n) {
       return '<li><span class="line ' + KEY_CLASS[n] + '"></span>' +
         data.scenarios.names[n] + '</li>';
-    }).join('') + '<li><span class="line measured"></span>Measured</li>';
+    }).join('') + (opening() ? '<li><span class="line opening"></span>The opening settings</li>' : '') +
+      '<li><span class="line measured"></span>Measured</li>';
     if ($('future-key').innerHTML !== html) $('future-key').innerHTML = html;
+  }
+
+  function openingAt(i) {
+    var start = opening();
+    return !start ? '' : ' With the opening settings: ' + fixed(start.co2[i], 1) + NB + 'ppm, ' +
+      fixed(start.T[i], 2) + NB + '°C.';
   }
 
   function futureReadout() {
@@ -413,10 +439,10 @@
     var i = year - runs[state.scenario].year[0];
     return year + ', ' + data.scenarios.names[state.scenario] + ': carbon dioxide ' +
       fixed(runs[state.scenario].co2[i], 1) + NB + 'ppm, warming ' +
-      fixed(runs[state.scenario].T[i], 2) + NB + '°C. Warming in the others: ' +
+      fixed(runs[state.scenario].T[i], 2) + NB + '°C.' + openingAt(i) + (!state.all ? '' : ' Warming in the others: ' +
       SCENARIOS.filter(function (n) { return n !== state.scenario; }).map(function (n) {
         return data.scenarios.names[n] + ' ' + fixed(runs[n].T[i], 1);
-      }).join(', ') + NB + '°C.';
+      }).join(', ') + NB + '°C.');
   }
 
   function peakOf(values) {
@@ -432,7 +458,20 @@
       fixed(run.co2[pc], 0) + NB + 'ppm in ' + run.year[pc] + ' and is ' +
       fixed(run.co2[last], 0) + NB + 'ppm in ' + run.year[last] + '. Warming peaks at ' +
       fixed(run.T[pt], 2) + NB + '°C in ' + run.year[pt] + ' and is ' +
-      fixed(run.T[last], 2) + NB + '°C in ' + run.year[last] + '.';
+      fixed(run.T[last], 2) + NB + '°C in ' + run.year[last] + '.' + openingSummary(run);
+  }
+
+  /* What the reader's settings changed, beside the settings the page opens with. */
+  function openingSummary(run) {
+    var start = opening();
+    if (!start) return '';
+    var dc = run.co2[peakOf(run.co2)] - start.co2[peakOf(start.co2)], dt = run.T[peakOf(run.T)] - start.T[peakOf(start.T)];
+    var words = function (d, digits, unit) {
+      return parseFloat(d.toFixed(digits)) === 0 ? 'the same' :
+        fixed(Math.abs(d), digits) + NB + unit + (d > 0 ? ' higher' : ' lower');
+    };
+    return ' Beside the opening settings (dashed), your settings make the peak in carbon dioxide ' +
+      words(dc, 0, 'ppm') + ' and the peak in warming ' + words(dt, 2, '°C') + '.';
   }
 
   // ---- 3. Where the carbon goes ----
@@ -615,6 +654,7 @@
       state.until = +params.get('until');
     }
     if (params.get('smog') === '1') state.smog = 1;
+    if (params.get('all') === '1') state.all = 1;
     if (VIEWS.indexOf(params.get('view')) >= 0) state.view = params.get('view');
     if (params.get('embed') === '1') document.body.classList.add('embed');
   }
@@ -742,6 +782,9 @@
         if (cursor[v] !== null) cursor[v] = Math.min(cursor[v], state.until);
       });
       changed();
+    });
+    $('all').addEventListener('change', function () {
+      state.all = this.checked ? 1 : 0; changed();
     });
     $('smog').addEventListener('change', function () {
       state.smog = this.checked ? 1 : 0; changed();
