@@ -14,6 +14,7 @@
 <p class="intro standalone-only">A few degrees of warming sounds small. But when every day gets a little warmer, the days that used to be rare and very hot turn up many times as often. See why with a bell curve, then try it on more than a century of real daily temperatures.</p>
 <p class="embed-only"><a id="open-link" href="./" target="_blank" rel="noopener">Open in a new window</a></p>
 
+<div class="tabrow">
 <div class="tabs" role="tablist" aria-label="Views">
 <button type="button" role="tab" id="tab-idea" aria-controls="panel-idea" aria-selected="true">The idea</button>
 <button type="button" role="tab" id="tab-periods" aria-controls="panel-periods" aria-selected="false" tabindex="-1">Two periods</button>
@@ -22,6 +23,11 @@
 <button type="button" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1">Map</button>
 <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1">About</button>
 </div>
+<div class="units" id="unit-control" role="radiogroup" aria-labelledby="unit-label">
+<span class="units-label" id="unit-label">Temperatures in</span>
+<span class="pill"><label><input type="radio" name="unit" value="F"><span>°F</span></label><label><input type="radio" name="unit" value="C"><span>°C</span></label></span>
+</div>
+</div>
 
 <div class="bar" id="bar">
 <div class="place" id="place-control">
@@ -29,11 +35,6 @@
 <div class="pair"><input type="search" id="place-search" aria-label="Narrow the list of places" placeholder="Type to narrow the list" autocomplete="off"><select id="place"></select></div>
 <p class="hint" id="place-hint"></p>
 </div>
-<fieldset class="choice" id="unit-control">
-<legend>Temperatures in</legend>
-<label><input type="radio" name="unit" value="F">°F</label>
-<label><input type="radio" name="unit" value="C">°C</label>
-</fieldset>
 </div>
 <p id="loading" role="status">Loading the list of places…</p>
 

@@ -22,6 +22,12 @@
 
 <div class="layout" id="workbench">
 <form class="controls" aria-label="The model">
+<div class="control" id="fossil-control" hidden>
+<label for="E">Fossil carbon put into the air now (GtC)</label>
+<div class="pair"><input type="range" id="E-range" min="0" max="3000" step="50" aria-label="Fossil carbon put into the air now, slider"><input type="number" id="E" min="0" max="3000" step="50"></div>
+<p class="hint">Chapter 5 says people have already emitted about 750&nbsp;GtC. The gray lines have none.</p>
+<p><button type="button" id="so-far">Set to 750 GtC, about what we've emitted so far</button></p>
+</div>
 <fieldset>
 <legend>What the model includes</legend>
 <label class="check"><input type="checkbox" id="co2" checked><span>Carbon dioxide follows the temperature and the ice</span></label>
@@ -38,17 +44,12 @@
 </select>
 <p class="hint">Hold one part of the summer Sunlight at its average, to see what the other part does alone.</p>
 </div>
-<div class="control" id="fossil-control" hidden>
-<label for="E">Fossil carbon put into the air now (GtC)</label>
-<div class="pair"><input type="range" id="E-range" min="0" max="3000" step="50" aria-label="Fossil carbon put into the air now, slider"><input type="number" id="E" min="0" max="3000" step="50"></div>
-<p class="hint">Chapter 5 says people have already emitted about 750&nbsp;GtC. The gray lines have none.</p>
-<p><button type="button" id="so-far">Set to 750 GtC, about what we've emitted so far</button></p>
-</div>
 <p><button type="button" id="reset">Back to where the page opened</button></p>
 </form>
 
 <div class="views">
 <section id="panel-past" role="tabpanel" aria-labelledby="tab-past" tabindex="0">
+<p class="note lead"><strong>Blue is the model, and gray is what the records say.</strong> They match because the ice and the carbon dioxide feed back on each other. Untick a box and see what's left of the ice ages.</p>
 <figure>
 <ul class="key" id="key-past"></ul>
 <canvas id="graph-past" class="graph" tabindex="0" role="img" aria-label="Four graphs of the last 800,000 years: the summer Sunlight at 65 °N that drives the model, the ice on land, the carbon dioxide in the air and the world's average temperature. Each of the last three has the model's line and a line from a record of the past. The lines below give the numbers. With the graph selected, the left and right arrow keys move 1,000 years at a time, or 10,000 years with Shift."></canvas>
@@ -58,6 +59,7 @@
 </section>
 
 <section id="panel-future" role="tabpanel" aria-labelledby="tab-future" tabindex="0" hidden>
+<p class="note lead"><strong>Gray is the next million years with no fossil carbon. Blue is with yours.</strong> Move the fossil carbon slider and see which ice ages go missing.</p>
 <figure>
 <ul class="key" id="key-future"></ul>
 <canvas id="graph-future" class="graph" tabindex="0" role="img" aria-label="Four graphs from now to a million years from now: the summer Sunlight at 65 °N that drives the model, the ice on land, the carbon dioxide in the air and the world's average temperature. Each of the last three has two lines, one with no fossil carbon and one with the fossil carbon you choose. The lines below give the numbers. With the graph selected, the left and right arrow keys move 1,000 years at a time, or 10,000 years with Shift."></canvas>
@@ -69,7 +71,7 @@
 </div>
 
 <div id="notes">
-<p class="note"><strong>The orbit sets the pace.</strong> The summer Sunlight at 65&nbsp;°N swings between about 430 and 550&nbsp;W/m². That alone can't make the ice ages as big as they were. The ice and the carbon dioxide feed back on each other and on the temperature, and turn it into ice sheets that come and go about every 100,000 years. Turn off the carbon dioxide's part, or the faster melting of old ice, and see what's left.</p>
+<p class="note"><strong>The orbit sets the pace.</strong> The summer Sunlight at 65&nbsp;°N swings between about 430 and 550&nbsp;W/m². That alone can't make the ice ages as big as they were. The ice and the carbon dioxide feed back on each other and on the temperature, and turn it into ice sheets that come and go about every 100,000 years.</p>
 <p class="note"><strong>This is a small model.</strong> It has one equation each for the ice, the carbon dioxide and the temperature, and its numbers were chosen to match the last 800,000 years. The About tab has every equation.</p>
 </div>
 

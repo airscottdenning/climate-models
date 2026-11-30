@@ -11,7 +11,7 @@
 <main>
 <p class="crumb standalone-only"><a href="/">Climate Change: Simple, Serious, Solvable</a> › <a href="/models/">Models and Data</a></p>
 <h1>Where the Carbon Goes: Air, Ocean, Land and Warming to the Year 3000</h1>
-<p class="intro standalone-only">Every year we burn fossil fuel, and the carbon goes into the air. The ocean and the land take some of it back out. The rest warms the world. Set how the ocean, the land and the climate respond, see whether the model matches the past, then follow the carbon a thousand years ahead.</p>
+<p class="intro standalone-only">Every year we burn fossil fuel, and the carbon goes into the air. The ocean and the land take some of it back out. The rest warms the world.</p>
 <p class="embed-only"><a id="open-link" href="./" target="_blank" rel="noopener">Open in a new window</a></p>
 
 <div class="tabs" role="tablist" aria-label="Views">
@@ -26,8 +26,22 @@
 
 <section id="panel-past" role="tabpanel" aria-labelledby="tab-past" tabindex="0">
 <h2>The past: carbon dioxide and warming since 1850, beside the measurements</h2>
-<div class="layout">
+<div class="layout first">
+<div class="task">
+<p class="note"><strong>Only the burning is given.</strong> The model is told how much fossil fuel was burned each year, and nothing about the carbon dioxide in the air. It works that out: what the ocean and the land don't take up stays in the air. Then it works out the warming. So the thin gray lines are a test.</p>
+<p class="note"><strong>Make it match.</strong> The model as it opens runs high in carbon dioxide from the 1950s on. Try the land's settings: more CO₂ fertilization, more room for wood, less clearing.</p>
+</div>
 <div class="slot">
+<div class="guide">
+<p><strong>Four tabs, one story.</strong> Take them in order:</p>
+<ol>
+<li><strong>The past:</strong> can the model match what was measured since 1850?</li>
+<li><strong>The future:</strong> the same model, run on to 2100, 2300 or 3000.</li>
+<li><strong>Where the carbon goes:</strong> how much is in the air, the ocean and the land, year by year.</li>
+<li><strong>The land sink:</strong> why the land takes up carbon now, and what makes it stop.</li>
+</ol>
+<p>Start here: move the land's settings until the dark line lies on the gray one.</p>
+</div>
 <form class="controls" id="controls" aria-label="The model's settings">
 <details class="group" id="group-scenario" hidden>
 <summary><span class="group-name">The future</span> <span class="group-now" id="scenario-now"></span></summary>
@@ -53,7 +67,7 @@
 <p class="check"><input type="checkbox" id="smog"> <label for="smog">Smog stays tied to burning</label></p>
 <p class="hint">Ticked, the smog from burning fossil fuel stays as thick for each tonne as it is today. Clear, it follows the scenario, which cleans the air even where burning goes on.</p>
 </details>
-<details class="group" id="group-climate" open>
+<details class="group" id="group-climate">
 <summary><span class="group-name">The climate</span> <span class="group-now" id="climate-now"></span></summary>
 <div class="control">
 <label for="sensitivity">Climate sensitivity (°C of warming for doubled CO₂)</label>
@@ -71,6 +85,14 @@
 <label for="mixing">Mixing below the warm surface (million m³ of water a second)</label>
 <div class="pair"><input type="range" id="mixing-range" min="50" max="300" step="5" aria-label="Mixing below the warm surface, slider"><input type="number" id="mixing" min="50" max="300" step="5"></div>
 <p class="hint">How fast the warm surface water trades places with the cooler water under it, before any warming. More mixing carries more carbon and more heat down.</p>
+</div>
+</details>
+<details class="group" id="group-record">
+<summary><span class="group-name">The record</span> <span class="group-now" id="record-now"></span></summary>
+<div class="control">
+<label for="overstated">Fossil emissions over-reported since 1950 (%)</label>
+<div class="pair"><input type="range" id="overstated-range" min="0" max="10" step="1" aria-label="Fossil emissions over-reported, slider"><input type="number" id="overstated" min="0" max="10" step="1"></div>
+<p class="hint">Some scientists think countries have reported about 6% more than they burned. If so, less carbon went into the land than the budget says.</p>
 </div>
 </details>
 <details class="group" id="group-land">
@@ -104,14 +126,6 @@
 <div class="pair"><input type="range" id="landUse-range" min="0" max="1.5" step="0.05" aria-label="Clearing and logging, slider"><input type="number" id="landUse" min="0" max="1.5" step="0.05"></div>
 </div>
 </details>
-<details class="group" id="group-record">
-<summary><span class="group-name">The record</span> <span class="group-now" id="record-now"></span></summary>
-<div class="control">
-<label for="overstated">Fossil emissions over-reported since 1950 (%)</label>
-<div class="pair"><input type="range" id="overstated-range" min="0" max="10" step="1" aria-label="Fossil emissions over-reported, slider"><input type="number" id="overstated" min="0" max="10" step="1"></div>
-<p class="hint">Some scientists think countries have reported about 6% more than they burned. If so, less carbon went into the land than the budget says.</p>
-</div>
-</details>
 <p><button type="button" id="reset">Back to the opening settings</button></p>
 </form>
 </div>
@@ -135,15 +149,17 @@
 </table>
 </figure>
 </div>
-<p class="note"><strong>Only the burning is given.</strong> The model is told how much fossil fuel was burned each year, and nothing about the carbon dioxide in the air. It works that out: what the ocean and the land don't take up stays in the air. Then it works out the warming. So the thin gray lines are a test.</p>
-<p class="note"><strong>Make it match.</strong> The model as it opens runs high in carbon dioxide from the 1950s on. Try the land's settings: more CO₂ fertilization, more room for wood, less clearing. Several different settings match the past about equally well. Which is right matters for the future, as the next views show.</p>
+<p class="note"><strong>More than one answer.</strong> Several different settings match the past about equally well. Which is right matters for the future, as the next views show.</p>
 <p class="note"><strong>The budget doesn't add up either.</strong> The Global Carbon Budget's own counts of clearing and of the land's growth miss what the air and the ocean say by about 1.6 billion tonnes a year in the 1950s. This model, which follows the same records of clearing, runs high in the same years.</p>
 <p class="next"><button type="button" data-view="future">Next: 2. The future</button></p>
 </section>
 
 <section id="panel-future" role="tabpanel" aria-labelledby="tab-future" tabindex="0" hidden>
 <h2>The future: six scenarios, with the settings you chose</h2>
-<div class="layout">
+<div class="layout later">
+<div class="task">
+<p class="note"><strong>The scenarios are the IPCC's.</strong> Each sets the world's fossil emissions year by year to 2100, and how they end after that, by 2250 at the latest. Pick the years up to 3000 to see what happens after the burning stops. The thick line is the scenario you chose.</p>
+</div>
 <div class="slot"></div>
 <figure>
 <ul class="key" id="future-key"></ul>
@@ -152,14 +168,16 @@
 <figcaption id="future-summary" class="summary" aria-live="polite"></figcaption>
 </figure>
 </div>
-<p class="note"><strong>The scenarios are the IPCC's.</strong> Each sets the world's fossil emissions year by year to 2100, and how they end after that, by 2250 at the latest. Pick the years up to 3000 to see what happens after the burning stops.</p>
 <p class="note"><strong>Warming stops when emissions stop, but it doesn't go away.</strong> Carbon dioxide falls slowly once the burning ends, as the ocean takes more up. The warming hardly falls at all, because the ocean that was holding it back is warming too.</p>
 <p class="next"><button type="button" data-view="carbon">Next: 3. Where the carbon goes</button></p>
 </section>
 
 <section id="panel-carbon" role="tabpanel" aria-labelledby="tab-carbon" tabindex="0" hidden>
 <h2>Where the carbon goes: the air, the ocean and the land</h2>
-<div class="layout">
+<div class="layout later">
+<div class="task">
+<p class="note"><strong>Follow the carbon.</strong> The dark dashed line is all the fossil carbon burned so far. The other lines show where it is: in the air, in the ocean and in the land, after clearing. The lower graph shows how much the ocean and the land take up each year.</p>
+</div>
 <div class="slot"></div>
 <figure>
 <ul class="key">
@@ -182,7 +200,10 @@
 
 <section id="panel-land" role="tabpanel" aria-labelledby="tab-land" tabindex="0" hidden>
 <h2>The land sink: what it's made of, and when each part stops</h2>
-<div class="layout">
+<div class="layout later">
+<div class="task">
+<p class="note"><strong>Each part has a reason to stop.</strong> More CO₂ makes plants grow faster, but the extra stops once CO₂ stops rising and the forests catch up. Nitrogen from burning stops when the burning does. Warming helps the cold north at first and then hurts. Forests that grow back after clearing stop gaining once they're grown.</p>
+</div>
 <div class="slot"></div>
 <figure>
 <ul class="key">
@@ -197,7 +218,6 @@
 <figcaption id="land-summary" class="summary" aria-live="polite"></figcaption>
 </figure>
 </div>
-<p class="note"><strong>Each part has a reason to stop.</strong> More CO₂ makes plants grow faster, but the extra stops once CO₂ stops rising and the forests catch up. Nitrogen from burning stops when the burning does. Warming helps the cold north at first and then hurts. Forests that grow back after clearing stop gaining once they're grown.</p>
 <p class="note"><strong>The parts needn't add up to the whole.</strong> Each is worked out by running the land again with that one cause held as it was in 1750. The causes work on each other: the extra growth from CO₂ needs nitrogen, for one.</p>
 <p class="note"><strong>Settings that match the past can disagree about the future.</strong> Go back to the first view and find two quite different settings that both match. Then come back here and compare them.</p>
 </section>
@@ -219,8 +239,8 @@
 </ul></nav>
 
 <h3 id="about-use">How to use this page</h3>
-<p><strong>"1. The past"</strong> runs the model from 1750 to 2024 and draws its carbon dioxide and warming beside the measurements. The table under it says where the carbon burned since 1850 went. The settings are in groups. <strong>The climate:</strong> how much the world warms for doubled carbon dioxide, and how much smog cools it. <strong>The ocean:</strong> how fast the warm surface mixes with the water below. <strong>The land:</strong> how much faster plants grow with more carbon dioxide, how much wood a forest can hold, how short of nitrogen plants are, how fast dead matter rots when it's warmer, how warming changes growth, and how much clearing and logging there was. <strong>The record:</strong> whether the world burned less than it reported.</p>
-<p><strong>"2. The future"</strong> carries on to 2100, 2300 or 3000 in six scenarios. <strong>"3. Where the carbon goes"</strong> follows the chosen scenario's carbon into the air, the ocean and the land. In the three scenarios that take carbon back out of the air (SSP1-1.9, SSP1-2.6 and SSP5-3.4-overshoot), a thin dashed line shows the air as it would be without the removal, and the lines under the graph say how much of what was taken out stays out. <strong>"4. The land sink"</strong> splits the land's uptake into its causes. The group called <strong>The future</strong> picks the scenario and the last year shown.</p>
+<p><strong>"1. The past"</strong> runs the model from 1750 to 2024 and draws its carbon dioxide and warming beside the measurements. The table under it says where the carbon burned since 1850 went. The settings are in groups. On this tab only the land's group starts open. The others show their settings in their headings and open when you select them. <strong>The climate:</strong> how much the world warms for doubled carbon dioxide, and how much smog cools it. <strong>The ocean:</strong> how fast the warm surface mixes with the water below. <strong>The land:</strong> how much faster plants grow with more carbon dioxide, how much wood a forest can hold, how short of nitrogen plants are, how fast dead matter rots when it's warmer, how warming changes growth, and how much clearing and logging there was. <strong>The record:</strong> whether the world burned less than it reported.</p>
+<p><strong>"2. The future"</strong> carries on to 2100, 2300 or 3000 in six scenarios. <strong>"3. Where the carbon goes"</strong> follows the chosen scenario's carbon into the air, the ocean and the land. In the three scenarios that take carbon back out of the air (SSP1-1.9, SSP1-2.6 and SSP5-3.4-overshoot), a thin dashed line shows the air as it would be without the removal, and the lines under the graph say how much of what was taken out stays out. <strong>"4. The land sink"</strong> splits the land's uptake into its causes. The group called <strong>The future</strong> picks the scenario and the last year shown. On these three tabs it is the only group that starts open.</p>
 <p>Move over a graph, or select it and use the arrow keys, to read the numbers for one year. The line of text under it gives them. <span class="standalone-only">The address in your browser keeps your view and settings, so you can share them or come back to them.</span></p>
 <p class="standalone-only">The model goes with Chapter 9, "The One-Way Thermostat", of <em>Climate Change: Simple, Serious, Solvable</em>.</p>
 

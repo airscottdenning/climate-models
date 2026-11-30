@@ -387,8 +387,9 @@
     say('at-label', 'Threshold: count the days above (' + unit + ')');
     say('sd-hint', 'How far a typical day is from the average. About 68% of days are within one standard ' +
       'deviation of it.');
-    $('bar').hidden = state.view === 'about';
+    $('bar').hidden = state.view === 'about' || state.view === 'idea';
     $('place-control').hidden = state.view === 'idea';
+    $('unit-control').hidden = state.view === 'about';
     $('loading').hidden = !!index && !failed;
     check('season-periods', state.season); check('season-future', state.season);
     check('area', state.area);
@@ -448,7 +449,24 @@
   var INK = '#152e3d', SPINE = '#87959e', TICK = '#394b57', GRID = '#e7edf0';
   var BLUE = '#0072b2', VERMILION = '#d55e00', GREEN = '#009e73', DASH = '#5f6d75';
 
+  /* Room for a graph on a laptop: beside the settings, a graph that would run past the bottom of the window is
+   * made short enough to end just above it, but never shorter than `floor` rem. A phone and an embedded page keep
+   * the height the stylesheet gives. Returns the room in pixels, or Infinity when there is no limit. */
+  function room(canvas, floor) {
+    if (document.body.classList.contains('embed') || !window.matchMedia('(min-width: 761px)').matches) return Infinity;
+    var rem = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
+    var top = canvas.getBoundingClientRect().top + window.pageYOffset;
+    return Math.floor(Math.max(floor * rem, window.innerHeight - top - 12));
+  }
+
+  function fitHeight(canvas) {
+    canvas.style.height = '';
+    var space = room(canvas, 17);
+    if (canvas.getBoundingClientRect().height > space) canvas.style.height = space + 'px';
+  }
+
   function ready(canvas) {
+    if (canvas.id !== 'map') fitHeight(canvas);
     var box = canvas.getBoundingClientRect(), ratio = window.devicePixelRatio || 1;
     var w = Math.max(50, box.width), h = Math.max(50, box.height);
     if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
@@ -950,7 +968,14 @@
     var canvas = $('map'), projection = state.area === 'us' ? albers : mollweide;
     var place = places[state.place], p = st ? prepare(st) : null, layer = st ? mapLayer(st, p) : null;
     var colored = layer && !layer.missing;
-    var box = canvas.getBoundingClientRect(), pad = 6, legend = colored ? 62 : 0;
+    var pad = 6, legend = colored ? 62 : 0;
+    canvas.style.maxWidth = '';             // the map keeps its shape, so on a short window it is made narrower
+    var space = room(canvas, 0), box = canvas.getBoundingClientRect();
+    var fits = Math.floor((space - 2 * pad - legend) * projection.aspect + 2 * pad);
+    if (Math.max(50, box.width) - 2 * pad > (space - 2 * pad - legend) * projection.aspect) {
+      canvas.style.maxWidth = Math.max(fits, 420) + 'px';
+      box = canvas.getBoundingClientRect();
+    }
     var mapWidth = Math.max(50, box.width) - 2 * pad, mapHeight = Math.round(mapWidth / projection.aspect);
     canvas.style.height = (mapHeight + 2 * pad + legend) + 'px';
     var c = ready(canvas), ctx = c.ctx, narrow = c.w < 480;
@@ -1047,7 +1072,7 @@
     say('show-hint', state.show === 'observed' ? 'From thermometers on land and at sea, gathered into the ' +
       'HadCRUT5 record. The two periods are the chosen place\'s.'
       : state.show === 'later' ? 'A map from the climate models of IPCC AR6, scaled to the scenario. ' +
-        'It starts from the chosen place\'s recent period.' : '');
+        'It starts from the chosen place\'s recent period.' : 'Choose a coloring to see where it warms most.');
     say('map-readout', pointed || TAP_HINT);
   }
 

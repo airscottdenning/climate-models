@@ -245,6 +245,16 @@
     drawDamage(run);
     say('damage-readout', readout(run));
     say('damage-summary', summary(run));
+    tiles(run);
+  }
+
+  /* The three tiles above the graph: the same numbers as the sentence under it. The sentence is the one that's
+     read aloud, so the tiles aren't. */
+  function tiles(run) {
+    say('tile-years', String(run.years));
+    say('tile-lost', money(run.notDiscounted));
+    say('tile-today', money(run.discounted));
+    say('tile-rate', percent(state.disc, 1) + ' a year');
   }
 
   // ---- The address, the tabs and the start ----

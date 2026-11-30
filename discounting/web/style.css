@@ -55,6 +55,11 @@ canvas { display: block; width: 100%; background: #ffffff; border: 1px solid #d9
 .cite { font-size: 0.95rem; padding-left: 1.5rem; text-indent: -1.5rem; color: #2b4252; }
 
 /* The key above the graph: a short piece of each line, drawn the way the graph draws it */
+/* Three tiles above the graph give the answer, as on the night model's page */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; margin: 0 0 0.7rem; }
+.tiles div { background: #ffffff; border: 1px solid #d9d4c7; border-radius: 0.5rem; padding: 0.6rem 0.8rem; }
+.tiles dt { font-size: 0.88rem; color: #3d5566; }
+.tiles dd { margin: 0.15rem 0 0; font-size: 1.45rem; font-weight: 600; color: #152e3d; font-variant-numeric: tabular-nums; }
 .key { list-style: none; margin: 0 0 0.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1.3rem; font-size: 0.92rem; }
 .key li { display: flex; align-items: center; gap: 0.45rem; }
 .key .line { display: inline-block; flex: none; width: 1.7rem; height: 0; border-top: 3px solid #152e3d; }

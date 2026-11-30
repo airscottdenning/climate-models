@@ -24,6 +24,14 @@
 <h2>Two layers of air over black ground</h2>
 <div class="layout">
 <form class="controls" aria-label="The air and the Sun">
+<div class="control start">
+<p class="label" id="start-label">Three places to start</p>
+<div class="presets" role="group" aria-labelledby="start-label">
+<button type="button" id="preset-panes">Two perfect panes, still air</button>
+<button type="button" id="preset-leaky">Leaky layers, still air</button>
+<button type="button" id="reset">Back to the start: leaky and stirred</button>
+</div>
+</div>
 <div class="control">
 <label for="upper">Upper layer: the share of the Earthlight it absorbs (%)</label>
 <div class="pair"><input type="range" id="upper-range" min="1" max="100" step="1" aria-label="Upper layer's share, slider"><input type="number" id="upper" min="1" max="100" step="1"></div>
@@ -52,11 +60,6 @@
 <label for="albedo">Albedo: the share of the Sunlight that's reflected (%)</label>
 <div class="pair"><input type="range" id="albedo-range" min="0" max="90" step="1" aria-label="Albedo, slider"><input type="number" id="albedo" min="0" max="90" step="1"></div>
 <p class="hint">The Earth reflects about 30% of the Sunlight that reaches it.</p>
-</div>
-<div class="presets" role="group" aria-label="Quick choices">
-<button type="button" id="preset-panes">Two perfect panes, still air</button>
-<button type="button" id="preset-leaky">Leaky layers, still air</button>
-<button type="button" id="reset">Back to the start: leaky and stirred</button>
 </div>
 </form>
 <div class="views">

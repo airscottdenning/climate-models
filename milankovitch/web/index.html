@@ -11,7 +11,7 @@
 <main>
 <p class="crumb standalone-only"><a href="/">Climate Change: Simple, Serious, Solvable</a> › <a href="/models/">Models and Data</a></p>
 <h1>Milankovitch Cycles: Earth's Orbit and Sunlight</h1>
-<p class="intro standalone-only">Earth's orbit changes slowly as the other planets tug on it. The changes move Sunlight between seasons and latitudes, and they set the rhythm of the ice ages. Use the three views to see how.</p>
+<p class="intro standalone-only">Earth's orbit changes slowly as the other planets tug on it. The changes move Sunlight between seasons and latitudes, and they set the rhythm of the ice ages. Follow the orbit through time, compare any two times, or change the orbit yourself.</p>
 <p class="embed-only"><a id="open-link" href="./" target="_blank" rel="noopener">Open in a new window</a></p>
 
 <div class="tabs" role="tablist" aria-label="Views">
@@ -25,8 +25,19 @@
 
 <section id="panel-timeseries" role="tabpanel" aria-labelledby="tab-timeseries" tabindex="0">
 <h2>Earth's orbit through time</h2>
+<p class="note lead"><strong>Three slow rhythms.</strong> The orbit stretches and rounds out again over about 100,000 years. The tilt of Earth's axis rocks between about 22° and 24.5° over about 41,000 years. And the time of year when Earth passes closest to the Sun moves through the seasons over about 23,000 years. Together they make the bottom graph: the Sunlight on a midsummer day in the far north. Northern ice sheets grow when these summers are weak, because winter snow survives the summer.</p>
 <div class="layout">
 <form class="controls" aria-label="Time span">
+<p class="try">Try <strong>Last million years</strong>, then find which of the three rhythms the Sunlight follows most closely.</p>
+<p class="set-label" id="span-quick">How far to look</p>
+<div class="presets" role="group" aria-labelledby="span-quick">
+<button type="button" data-start="-400" data-duration="400">Last 400,000 years</button>
+<button type="button" data-start="-1000" data-duration="1050">Last million years</button>
+<button type="button" data-start="-5000" data-duration="5000">Last 5 million years</button>
+<button type="button" data-start="-100" data-duration="200">100,000 years each way</button>
+</div>
+<div role="group" aria-labelledby="span-own">
+<p class="set-label" id="span-own">Or set your own span</p>
 <div class="control">
 <label for="start">Start (thousands of years from now; negative is the past)</label>
 <div class="pair"><input type="range" id="start-range" min="-20000" max="10000" step="10" aria-label="Start, slider"><input type="number" id="start" min="-20000" max="10000" step="10"></div>
@@ -35,11 +46,6 @@
 <label for="duration">Length (thousands of years)</label>
 <div class="pair"><input type="range" id="duration-range" min="10" max="10000" step="10" aria-label="Length, slider"><input type="number" id="duration" min="10" max="10000" step="10"></div>
 </div>
-<div class="presets" role="group" aria-label="Quick choices">
-<button type="button" data-start="-400" data-duration="400">Last 400,000 years</button>
-<button type="button" data-start="-1000" data-duration="1050">Last million years</button>
-<button type="button" data-start="-5000" data-duration="5000">Last 5 million years</button>
-<button type="button" data-start="-100" data-duration="200">100,000 years each way</button>
 </div>
 <p><button type="button" id="download">Download these data (CSV)</button></p>
 </form>
@@ -49,13 +55,23 @@
 <figcaption id="timeseries-summary" class="summary"></figcaption>
 </figure>
 </div>
-<p class="note">The bottom graph is the daily-average Sunlight at the top of the atmosphere at 65 °N in mid-July, the measure used in Figures 5.13 and 5.15 of the book. Northern ice sheets grow when these summers are weak, because winter snow survives the summer.</p>
+<p class="note">The bottom graph is the daily-average Sunlight at the top of the atmosphere at 65 °N in mid-July, the measure used in Figures 5.13 and 5.15 of the book.</p>
 </section>
 
 <section id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" tabindex="0" hidden>
 <h2>Sunlight by latitude and season at two times</h2>
+<p class="note lead"><strong>How to read the maps.</strong> Each map is a whole year of Sunlight. The seasons run from left to right, and the latitudes from the South Pole at the bottom to the North Pole at the top. The lower map shows what changed between the two times: red is more Sunlight, blue is less. Try one of the four pairs.</p>
 <div class="layout">
 <form class="controls" aria-label="Two times">
+<p class="set-label" id="pairs-quick">Four pairs to try</p>
+<div class="presets" role="group" aria-labelledby="pairs-quick">
+<button type="button" data-t1="0" data-t2="-21">Today and the last ice age (21,000 years ago)</button>
+<button type="button" data-t1="0" data-t2="-10">Today and 10,000 years ago</button>
+<button type="button" data-t1="0" data-t2="10">Today and 10,000 years from now</button>
+<button type="button" data-t1="-116" data-t2="-127">116,000 and 127,000 years ago</button>
+</div>
+<div role="group" aria-labelledby="pairs-own">
+<p class="set-label" id="pairs-own">Or set your own two times</p>
 <div class="control">
 <label for="t1">First time (thousands of years from now)</label>
 <div class="pair"><input type="range" id="t1-range" min="-1000" max="1000" step="1" aria-label="First time, slider"><input type="number" id="t1" min="-1000" max="1000" step="1"></div>
@@ -64,11 +80,6 @@
 <label for="t2">Second time (thousands of years from now)</label>
 <div class="pair"><input type="range" id="t2-range" min="-1000" max="1000" step="1" aria-label="Second time, slider"><input type="number" id="t2" min="-1000" max="1000" step="1"></div>
 </div>
-<div class="presets" role="group" aria-label="Quick choices">
-<button type="button" data-t1="0" data-t2="-21">Today and the last ice age (21,000 years ago)</button>
-<button type="button" data-t1="0" data-t2="-10">Today and 10,000 years ago</button>
-<button type="button" data-t1="0" data-t2="10">Today and 10,000 years from now</button>
-<button type="button" data-t1="-116" data-t2="-127">116,000 and 127,000 years ago</button>
 </div>
 </form>
 <figure>
@@ -81,6 +92,7 @@
 
 <section id="panel-sensitivity" role="tabpanel" aria-labelledby="tab-sensitivity" tabindex="0" hidden>
 <h2>Change the orbit yourself</h2>
+<p class="note lead"><strong>How to read the maps.</strong> Each map is a whole year of Sunlight. The seasons run from left to right, and the latitudes from the South Pole at the bottom to the North Pole at the top. Move a slider, and the lower map shows what your change does: red is more Sunlight, blue is less.</p>
 <div class="layout">
 <form class="controls" aria-label="Orbit">
 <div class="control">
@@ -126,7 +138,7 @@
 <h3 id="about-use">How to use this page</h3>
 <p>The first three tabs are three views of the same orbit.</p>
 <ul>
-<li><strong>Through time</strong> graphs the eccentricity, the tilt, the precession index and mid-July Sunlight at 65&nbsp;°N. Set the start and the length, or pick one of the quick choices. Move over the graph to read the values, or select the graph and step through time with the left and right arrow keys. The "Download these data (CSV)" button saves the numbers in a file that opens in any spreadsheet.</li>
+<li><strong>Through time</strong> graphs the eccentricity, the tilt, the precession index and mid-July Sunlight at 65&nbsp;°N. Pick one of the quick choices, or set your own start and length. Move over the graph to read the values, or select the graph and step through time with the left and right arrow keys. The "Download these data (CSV)" button saves the numbers in a file that opens in any spreadsheet.</li>
 <li><strong>Compare two times</strong> maps Sunlight by latitude and season at the first time, and the change from the first time to the second. The times can be up to a million years from today, either way. Move over a map to read the values.</li>
 <li><strong>Change the orbit</strong> lets you set the eccentricity, the tilt and the longitude of perihelion yourself. The maps show Sunlight with today's orbit, and the change your orbit makes. The small drawing shows your orbit from above the North Pole.</li>
 </ul>

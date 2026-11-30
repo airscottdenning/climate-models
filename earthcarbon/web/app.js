@@ -17,6 +17,7 @@
   var DEFAULTS = { view: 'past', scenario: 'ssp245', until: 2300, smog: 0 };
   SLIDERS.forEach(function (key) { DEFAULTS[key] = M.DEFAULTS[key]; });
   var GROUPS = ['scenario', 'climate', 'ocean', 'land', 'record'];
+  var LAND_SLIDERS = ['co2Boost', 'room', 'nitrogen', 'q10', 'width', 'landUse'];
   var SCENARIOS = ['ssp119', 'ssp126', 'ssp534-over', 'ssp245', 'ssp370', 'ssp585'];
   var COLOR = { ssp119: '#009e73', ssp126: '#0072b2', ssp245: '#e69f00',
     ssp370: '#d55e00', 'ssp534-over': '#56b4e9', ssp585: '#882255' };
@@ -131,21 +132,36 @@
   }
 
   /* Move the controls into a view. The future's group shows on the views
-   * that look ahead. On a phone only the first group starts open. */
-  var opened = {};
+   * that look ahead. The first view opens only the land's group, the one to
+   * move first. The other views open only the future's group. The folded
+   * groups' headings give their settings. A group the reader has opened or
+   * closed stays that way, on the first view and on the others separately. */
+  var opened = {}, openedFirst = {};
   function arrange(view) {
     if (GRAPHS.indexOf(view) < 0) return;
     $('panel-' + view).querySelector('.slot').appendChild($('controls'));
     $('group-scenario').hidden = view === 'past';
-    var narrow = window.matchMedia('(max-width: 760px)').matches;
-    GROUPS.forEach(function (name, at) {
+    GROUPS.forEach(function (name) {
       var group = $('group-' + name);
-      if (name in opened) group.open = opened[name];
-      else group.open = narrow ? at < 2 : true;
+      if (view === 'past') group.open = name in openedFirst ? openedFirst[name] : name === 'land';
+      else if (name in opened) group.open = opened[name];
+      else group.open = name === 'scenario';
     });
   }
 
   // ---- Drawing ----
+
+  /* Room for a graph on a laptop: beside the settings, a graph that would run past the bottom of the window is
+   * made short enough to end just above it, but never shorter than `floor` rem. A phone and an embedded page keep
+   * the height the stylesheet gives. */
+  function fitHeight(canvas, floor) {
+    canvas.style.height = '';
+    if (document.body.classList.contains('embed') || !window.matchMedia('(min-width: 761px)').matches) return;
+    var rem = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
+    var box = canvas.getBoundingClientRect();
+    var room = Math.floor(Math.max(floor * rem, window.innerHeight - (box.top + window.pageYOffset) - 12));
+    if (box.height > room) canvas.style.height = room + 'px';
+  }
 
   function prepare(canvas) {
     var box = canvas.getBoundingClientRect(), ratio = window.devicePixelRatio || 1;
@@ -493,6 +509,7 @@
   }
 
   function drawLand() {
+    fitHeight($('land-graph'), 17);
     var c = prepare($('land-graph')), b = boxes(c, 1), s = shares(), first = chosen().year[0];
     var from = 1850, to = state.until, half = to > 2500 ? 10 : 5;
     var lines = ['landUse', 'warming', 'nitrogen', 'co2'].map(function (k) {
@@ -537,8 +554,12 @@
     say('climate-now', fixed(state.sensitivity, 1) + NB + '°C, smog ×' +
       fixed(state.aerosol, 2));
     say('ocean-now', fixed(state.mixing, 0) + ' million m³ a second');
-    say('land-now', 'CO₂ ' + state.co2Boost + '%, wood room ' + state.room + '%, Q10 ' +
-      fixed(state.q10, 1));
+    // On the first view the land's heading gives three of its settings. On
+    // the others, where it starts folded, it says how many are changed.
+    var moved = LAND_SLIDERS.filter(function (key) { return Math.abs(state[key] - DEFAULTS[key]) > 1e-9; }).length;
+    say('land-now', state.view === 'past' ? 'CO₂ ' + state.co2Boost + '%, wood room ' +
+      state.room + '%, Q10 ' + fixed(state.q10, 1) :
+      LAND_SLIDERS.length + ' settings, ' + (moved ? moved + ' changed' : 'none changed'));
     say('record-now', state.overstated + '% over-reported');
   }
 
@@ -690,7 +711,7 @@
     GROUPS.forEach(function (name) {
       var group = $('group-' + name);
       group.querySelector('summary').addEventListener('click', function () {
-        opened[name] = !group.open;
+        (state.view === 'past' ? openedFirst : opened)[name] = !group.open;
       });
     });
     $('scenario').addEventListener('change', function () {

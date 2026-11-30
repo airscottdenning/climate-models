@@ -28,7 +28,8 @@ a:focus-visible, summary:focus-visible, pre:focus-visible, .scroll:focus-visible
 @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
 .controls { background: #ffffff; border: 1px solid #d9d4c7; border-radius: 0.5rem; padding: 1rem; margin: 0; }
 .control { margin: 0 0 1.1rem; }
-.control label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.3rem; }
+.control label, .control .label { display: block; font-weight: 600; font-size: 0.95rem; margin: 0 0 0.3rem; }
+.start .presets { margin: 0; }
 .pair { display: flex; gap: 0.5rem; align-items: center; }
 .pair input[type="range"] { flex: 1; min-width: 0; accent-color: #0b5a8a; }
 .pair output { flex: none; width: 8.2rem; font-size: 0.95rem; font-variant-numeric: tabular-nums; }

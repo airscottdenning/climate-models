@@ -26,21 +26,39 @@ button:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-vi
 a:focus-visible, summary:focus-visible, pre:focus-visible, .scroll:focus-visible {
   outline: 3px solid #0072b2; outline-offset: 2px; }
 
-/* The bar under the tabs: the place and the units, shared by every view that uses them */
-.bar { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; align-items: flex-start; margin: 1rem 0 0; padding: 0.8rem 1rem;
-       background: #ffffff; border: 1px solid #d9d4c7; border-radius: 0.5rem; }
-.bar .place { flex: 1 1 22rem; min-width: 0; }
+/* The units: a small pill switch at the right-hand end of the tabs on a wide screen, and under them on a narrow one */
+.tabrow { position: relative; }
+.units { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.3rem 0.6rem; margin: 0.6rem 0 0; }
+.units-label { font-size: 0.9rem; font-weight: 600; color: #3d5566; }
+.pill { display: inline-flex; border: 1px solid #152e3d; border-radius: 999px; overflow: hidden; }
+.pill label { position: relative; display: block; cursor: pointer; }
+.pill input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.pill span { display: block; font-weight: 600; font-size: 0.9rem; line-height: 1.3; color: #152e3d; background: #ffffff;
+             padding: 0.25rem 0.85rem; }
+.pill label + label span { border-left: 1px solid #152e3d; }
+.pill input:checked + span { background: #152e3d; color: #ffffff; }
+.pill input:focus-visible + span { outline: 3px solid #0072b2; outline-offset: -3px; }
+@media (min-width: 62rem) {
+  .tabrow .tabs { padding-right: 15rem; }
+  .tabrow .units { position: absolute; right: 0; bottom: 0.45rem; margin: 0; }
+}
+
+/* The bar under the tabs: the place, shared by every view that uses it. One compact row on a wide screen: label,
+   filter box, menu, then the note in small type, which drops under them when the row is full */
+.bar { margin: 0.8rem 0 0; padding: 0.45rem 0.8rem; background: #ffffff; border: 1px solid #d9d4c7; border-radius: 0.5rem; }
+.bar .place { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.7rem; min-width: 0; }
 .bar label, .bar legend { font-weight: 600; font-size: 0.95rem; }
-.bar .pair { margin-top: 0.3rem; flex-wrap: wrap; }
-.bar input[type="search"] { flex: 1 1 9rem; min-width: 0; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #87959e;
-                            border-radius: 0.25rem; color: #152e3d; background: #ffffff; }
-.bar select { flex: 2 1 14rem; min-width: 0; max-width: 100%; font: inherit; padding: 0.3rem 0.3rem; border: 1px solid #87959e;
-              border-radius: 0.25rem; color: #152e3d; background: #ffffff; }
+.bar .pair { flex: 0 1 27rem; min-width: 0; }
+.bar input[type="search"] { flex: 0 1 12rem; min-width: 0; font: inherit; font-size: 0.95rem; padding: 0.2rem 0.4rem;
+                            border: 1px solid #87959e; border-radius: 0.25rem; color: #152e3d; background: #ffffff; }
+.bar select { flex: 1 1 14rem; min-width: 0; max-width: 100%; font: inherit; font-size: 0.95rem; padding: 0.2rem 0.3rem;
+              border: 1px solid #87959e; border-radius: 0.25rem; color: #152e3d; background: #ffffff; }
+.bar .hint { flex: 1 1 20rem; margin: 0; font-size: 0.85rem; line-height: 1.35; }
+@media (max-width: 520px) { .bar .pair { flex: 1 1 100%; flex-wrap: wrap; } .bar input[type="search"] { flex: 1 1 9rem; } }
 .choice { border: none; margin: 0; padding: 0; min-width: 0; }
 .choice legend { padding: 0; margin-bottom: 0.3rem; }
 .choice label { display: block; font-weight: 400; font-size: 0.95rem; margin: 0 0 0.3rem; padding: 0.1rem 0; cursor: pointer; }
 .choice input { margin: 0 0.4rem 0 0; accent-color: #0b5a8a; }
-.bar .choice label { display: inline-block; margin-right: 1rem; }
 #loading { margin: 1rem 0 0; font-size: 0.95rem; color: #2b4252; }
 #loading.failed { color: #a32a1e; font-weight: 600; }
 

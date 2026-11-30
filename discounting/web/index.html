@@ -55,6 +55,11 @@
 <p><button type="button" id="reset">Back to the book's example</button></p>
 </form>
 <figure>
+<dl class="tiles">
+<div><dt>Lost over <span id="tile-years">40</span> years, per person</dt><dd id="tile-lost"></dd></div>
+<div><dt>What that's worth today</dt><dd id="tile-today"></dd></div>
+<div><dt>Discount rate</dt><dd id="tile-rate"></dd></div>
+</dl>
 <ul class="key">
 <li><span class="line cool"></span>The cooler world</li>
 <li><span class="line hot"></span>The hotter world</li>
@@ -87,7 +92,7 @@
 </ul></nav>
 
 <h3 id="about-use">How to use this page</h3>
-<p>The page has one view, "Damage and its value today". It has three graphs, one above the other, that share the years along the bottom. The top graph shows income per person in the cooler world and the hotter world. The middle graph shows the damage each year, which is the gap between them. The bottom graph shows each year's damage discounted to its value today. The shaded area under it is all of those values added up.</p>
+<p>The page has one view, "Damage and its value today". It has three graphs, one above the other, that share the years along the bottom. The top graph shows income per person in the cooler world and the hotter world. The middle graph shows the damage each year, which is the gap between them. The bottom graph shows each year's damage discounted to its value today. The shaded area under it is all of those values added up. Three tiles above the graph give the answer: the damage added up over the years, what that's worth today, and the discount rate.</p>
 <p>You can change five things:</p>
 <ul>
 <li><strong>Growth in a cooler world,</strong> from 1% to 5% a year. The page opens at 2.5%.</li>
